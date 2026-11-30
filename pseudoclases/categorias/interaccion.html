@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interacción del usuario · Pseudoclases CSS</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Interacción del usuario</h1>
+    <p>Estados que cambian cuando el usuario usa el mouse o el teclado.</p>
+    <nav>
+      <a href="../index.html">Inicio</a>
+      <a href="interaccion.html" aria-current="page">Interacción del usuario</a>
+      <a href="enlaces.html">Enlaces y navegación</a>
+      <a href="formularios.html">Formularios</a>
+      <a href="estructurales.html">Estructurales</a>
+      <a href="logicas.html">Lógicas y relacionales</a>
+      <a href="otros.html">Otras pseudoclases</a>
+    </nav>
+  </header>
+  <main>
+    <article class="card" id="hover">
+      <h3><code>:hover</code></h3>
+      <p>Se aplica cuando el puntero está encima del elemento.</p>
+      <div class="demo"><button class="h-btn">Pasa el mouse</button></div>
+      <style>
+      .h-btn:hover {
+        background: #4338ca;
+        color: #fff;
+        transform: translateY(-2px);
+      }
+      </style>
+      <pre><code>.h-btn:hover {
+  background: #4338ca;
+  color: #fff;
+  transform: translateY(-2px);
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;button class="h-btn"&gt;Pasa el mouse&lt;/button&gt;</code></pre></details>
+    </article>
+    <article class="card" id="active">
+      <h3><code>:active</code></h3>
+      <p>Se aplica mientras el elemento está siendo presionado.</p>
+      <div class="demo"><button class="a-btn">Mantén presionado</button></div>
+      <style>
+      .a-btn:active {
+        background: #dc2626;
+        color: #fff;
+        transform: scale(.94);
+      }
+      </style>
+      <pre><code>.a-btn:active {
+  background: #dc2626;
+  color: #fff;
+  transform: scale(.94);
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;button class="a-btn"&gt;Mantén presionado&lt;/button&gt;</code></pre></details>
+    </article>
+    <article class="card" id="focus">
+      <h3><code>:focus</code></h3>
+      <p>El elemento tiene el foco (clic o Tab).</p>
+      <div class="demo"><input class="f-in" placeholder="Haz clic aquí"></div>
+      <style>
+      .f-in:focus {
+        outline: none;
+        border-color: #d97706;
+        box-shadow: 0 0 0 3px rgba(217,119,6,.35);
+      }
+      </style>
+      <pre><code>.f-in:focus {
+  outline: none;
+  border-color: #d97706;
+  box-shadow: 0 0 0 3px rgba(217,119,6,.35);
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;input class="f-in" placeholder="Haz clic aquí"&gt;</code></pre></details>
+    </article>
+    <article class="card" id="focus-visible">
+      <h3><code>:focus-visible</code></h3>
+      <p>Foco visible: solo cuando se navega con teclado (prueba con Tab).</p>
+      <div class="demo"><button class="fv-btn">Enfócame con Tab</button></div>
+      <style>
+      .fv-btn:focus-visible {
+        outline: 3px dashed #7c3aed;
+        outline-offset: 3px;
+      }
+      </style>
+      <pre><code>.fv-btn:focus-visible {
+  outline: 3px dashed #7c3aed;
+  outline-offset: 3px;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;button class="fv-btn"&gt;Enfócame con Tab&lt;/button&gt;</code></pre></details>
+    </article>
+    <article class="card" id="focus-within">
+      <h3><code>:focus-within</code></h3>
+      <p>El contenedor tiene dentro un elemento con foco.</p>
+      <div class="demo"><div class="fw-box"><input placeholder="Campo 1"><input placeholder="Campo 2"></div></div>
+      <style>
+      .fw-box { border: 2px solid #94a3b8; padding: 8px; border-radius: 8px; }
+      .fw-box:focus-within {
+        border-color: #16a34a;
+        box-shadow: 0 0 0 3px rgba(22,163,74,.25);
+      }
+      </style>
+      <pre><code>.fw-box { border: 2px solid #94a3b8; padding: 8px; border-radius: 8px; }
+.fw-box:focus-within {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22,163,74,.25);
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;div class="fw-box"&gt;&lt;input placeholder="Campo 1"&gt;&lt;input placeholder="Campo 2"&gt;&lt;/div&gt;</code></pre></details>
+    </article>
+  </main>
+  <footer>Pseudoclases CSS · guía con ejemplos en vivo. Referencia: MDN Web Docs.</footer>
+</body>
+</html>

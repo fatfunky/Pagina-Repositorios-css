@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enlaces y navegación · Pseudoclases CSS</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Enlaces y navegación</h1>
+    <p>Estados de los vínculos y de los anclajes dentro de la página.</p>
+    <nav>
+      <a href="../index.html">Inicio</a>
+      <a href="interaccion.html">Interacción del usuario</a>
+      <a href="enlaces.html" aria-current="page">Enlaces y navegación</a>
+      <a href="formularios.html">Formularios</a>
+      <a href="estructurales.html">Estructurales</a>
+      <a href="logicas.html">Lógicas y relacionales</a>
+      <a href="otros.html">Otras pseudoclases</a>
+    </nav>
+  </header>
+  <main>
+    <article class="card" id="link">
+      <h3><code>:link</code></h3>
+      <p>Enlaces que aún no se han visitado.</p>
+      <div class="demo"><a class="l-a" href="https://ejemplo.invalid/nunca-visitado">Enlace sin visitar</a></div>
+      <style>
+      .l-a:link {
+        color: #2563eb;
+      }
+      </style>
+      <pre><code>.l-a:link {
+  color: #2563eb;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;a class="l-a" href="https://ejemplo.invalid/nunca-visitado"&gt;Enlace sin visitar&lt;/a&gt;</code></pre></details>
+    </article>
+    <article class="card" id="visited">
+      <h3><code>:visited</code></h3>
+      <p>Enlaces ya visitados (por privacidad solo permite cambiar el color).</p>
+      <div class="demo"><a class="v-a" href="https://example.com/">example.com</a></div>
+      <style>
+      .v-a:visited {
+        color: #7c3aed;
+      }
+      </style>
+      <pre><code>.v-a:visited {
+  color: #7c3aed;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;a class="v-a" href="https://example.com/"&gt;example.com&lt;/a&gt;</code></pre></details>
+    </article>
+    <article class="card" id="any-link">
+      <h3><code>:any-link</code></h3>
+      <p>Cualquier enlace con href, visitado o no.</p>
+      <div class="demo"><a class="al-a" href="#">Enlace con href</a> · <a class="al-a">Sin href</a></div>
+      <style>
+      .al-a:any-link {
+        text-decoration: underline wavy #db2777;
+      }
+      </style>
+      <pre><code>.al-a:any-link {
+  text-decoration: underline wavy #db2777;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;a class="al-a" href="#"&gt;Enlace con href&lt;/a&gt; · &lt;a class="al-a"&gt;Sin href&lt;/a&gt;</code></pre></details>
+    </article>
+    <article class="card" id="target">
+      <h3><code>:target</code></h3>
+      <p>El elemento cuyo id coincide con el # de la URL.</p>
+      <div class="demo"><a href="#destino-target">Ir al destino</a><div id="destino-target" class="t-box">Soy el destino</div></div>
+      <style>
+      .t-box { padding: 8px; margin-top: 8px; border-radius: 6px; }
+      .t-box:target {
+        background: #fde047;
+        color: #111;
+      }
+      </style>
+      <pre><code>.t-box { padding: 8px; margin-top: 8px; border-radius: 6px; }
+.t-box:target {
+  background: #fde047;
+  color: #111;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;a href="#destino-target"&gt;Ir al destino&lt;/a&gt;&lt;div id="destino-target" class="t-box"&gt;Soy el destino&lt;/div&gt;</code></pre></details>
+    </article>
+  </main>
+  <footer>Pseudoclases CSS · guía con ejemplos en vivo. Referencia: MDN Web Docs.</footer>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Otras pseudoclases · Pseudoclases CSS</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Otras pseudoclases</h1>
+    <p>Idioma, dirección, pantalla completa, diálogos y componentes.</p>
+    <nav>
+      <a href="../index.html">Inicio</a>
+      <a href="interaccion.html">Interacción del usuario</a>
+      <a href="enlaces.html">Enlaces y navegación</a>
+      <a href="formularios.html">Formularios</a>
+      <a href="estructurales.html">Estructurales</a>
+      <a href="logicas.html">Lógicas y relacionales</a>
+      <a href="otros.html" aria-current="page">Otras pseudoclases</a>
+    </nav>
+  </header>
+  <main>
+    <article class="card" id="lang">
+      <h3><code>:lang()</code></h3>
+      <p>Según el idioma del elemento (atributo lang).</p>
+      <div class="demo"><p class="lg-p" lang="es">Hola (es)</p><p class="lg-p" lang="en">Hello (en)</p></div>
+      <style>
+      .lg-p:lang(es) {
+        color: #dc2626;
+      }
+      .lg-p:lang(en) {
+        color: #2563eb;
+      }
+      </style>
+      <pre><code>.lg-p:lang(es) {
+  color: #dc2626;
+}
+.lg-p:lang(en) {
+  color: #2563eb;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;p class="lg-p" lang="es"&gt;Hola (es)&lt;/p&gt;&lt;p class="lg-p" lang="en"&gt;Hello (en)&lt;/p&gt;</code></pre></details>
+    </article>
+    <article class="card" id="dir">
+      <h3><code>:dir()</code></h3>
+      <p>Según la dirección del texto (ltr o rtl).</p>
+      <div class="demo"><p class="di-p" dir="ltr">Texto de izquierda a derecha</p><p class="di-p" dir="rtl">نص من اليمين إلى اليسار</p></div>
+      <style>
+      .di-p:dir(rtl) {
+        color: #db2777;
+        font-weight: 700;
+      }
+      </style>
+      <pre><code>.di-p:dir(rtl) {
+  color: #db2777;
+  font-weight: 700;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;p class="di-p" dir="ltr"&gt;Texto de izquierda a derecha&lt;/p&gt;&lt;p class="di-p" dir="rtl"&gt;نص من اليمين إلى اليسار&lt;/p&gt;</code></pre></details>
+    </article>
+    <article class="card" id="defined">
+      <h3><code>:defined</code></h3>
+      <p>Elementos estándar o custom elements ya registrados.</p>
+      <div class="demo"><mi-etiqueta-def class="dfn-el">Registrado</mi-etiqueta-def> · <sin-registrar class="dfn-el">Sin registrar</sin-registrar>
+      <script>customElements.define("mi-etiqueta-def", class extends HTMLElement {});</script></div>
+      <style>
+      .dfn-el:defined {
+        color: #16a34a;
+        font-weight: 700;
+      }
+      .dfn-el:not(:defined) {
+        color: #dc2626;
+      }
+      </style>
+      <pre><code>.dfn-el:defined {
+  color: #16a34a;
+  font-weight: 700;
+}
+.dfn-el:not(:defined) {
+  color: #dc2626;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;mi-etiqueta-def class="dfn-el"&gt;Registrado&lt;/mi-etiqueta-def&gt; · &lt;sin-registrar class="dfn-el"&gt;Sin registrar&lt;/sin-registrar&gt;
+&lt;script&gt;customElements.define("mi-etiqueta-def", class extends HTMLElement {});&lt;/script&gt;</code></pre></details>
+    </article>
+    <article class="card" id="fullscreen">
+      <h3><code>:fullscreen</code></h3>
+      <p>Elemento mostrado en pantalla completa.</p>
+      <div class="demo"><div class="fs-box" id="fsbox">Caja</div>
+      <button onclick="document.getElementById('fsbox').requestFullscreen()">Pantalla completa</button></div>
+      <style>
+      .fs-box { padding: 10px; margin-bottom: 8px; border: 2px solid #94a3b8; }
+      .fs-box:fullscreen {
+        background: #111;
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 3rem;
+      }
+      </style>
+      <pre><code>.fs-box { padding: 10px; margin-bottom: 8px; border: 2px solid #94a3b8; }
+.fs-box:fullscreen {
+  background: #111;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 3rem;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;div class="fs-box" id="fsbox"&gt;Caja&lt;/div&gt;
+&lt;button onclick="document.getElementById('fsbox').requestFullscreen()"&gt;Pantalla completa&lt;/button&gt;</code></pre></details>
+    </article>
+    <article class="card" id="modal">
+      <h3><code>:modal</code></h3>
+      <p>Elemento en estado modal (dialog abierto con showModal()).</p>
+      <div class="demo"><button onclick="document.getElementById('md').showModal()">Abrir diálogo</button>
+      <dialog class="md-d" id="md"><p>Soy un diálogo modal</p><form method="dialog"><button>Cerrar</button></form></dialog></div>
+      <style>
+      .md-d:modal {
+        border: 3px solid #7c3aed;
+        border-radius: 12px;
+        padding: 1.5rem;
+      }
+      </style>
+      <pre><code>.md-d:modal {
+  border: 3px solid #7c3aed;
+  border-radius: 12px;
+  padding: 1.5rem;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;button onclick="document.getElementById('md').showModal()"&gt;Abrir diálogo&lt;/button&gt;
+&lt;dialog class="md-d" id="md"&gt;&lt;p&gt;Soy un diálogo modal&lt;/p&gt;&lt;form method="dialog"&gt;&lt;button&gt;Cerrar&lt;/button&gt;&lt;/form&gt;&lt;/dialog&gt;</code></pre></details>
+    </article>
+    <article class="card" id="popover-open">
+      <h3><code>:popover-open</code></h3>
+      <p>Popover que está abierto en este momento.</p>
+      <div class="demo"><button popovertarget="po">Abrir popover</button>
+      <div id="po" popover class="po-d">Hola, soy un popover</div></div>
+      <style>
+      .po-d:popover-open {
+        background: #fde047;
+        color: #111;
+        border: 2px solid #d97706;
+        padding: 1rem;
+      }
+      </style>
+      <pre><code>.po-d:popover-open {
+  background: #fde047;
+  color: #111;
+  border: 2px solid #d97706;
+  padding: 1rem;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;button popovertarget="po"&gt;Abrir popover&lt;/button&gt;
+&lt;div id="po" popover class="po-d"&gt;Hola, soy un popover&lt;/div&gt;</code></pre></details>
+    </article>
+  </main>
+  <footer>Pseudoclases CSS · guía con ejemplos en vivo. Referencia: MDN Web Docs.</footer>
+</body>
+</html>

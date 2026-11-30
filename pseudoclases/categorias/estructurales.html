@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estructurales · Pseudoclases CSS</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Estructurales</h1>
+    <p>Seleccionan según la posición del elemento dentro de su padre.</p>
+    <nav>
+      <a href="../index.html">Inicio</a>
+      <a href="interaccion.html">Interacción del usuario</a>
+      <a href="enlaces.html">Enlaces y navegación</a>
+      <a href="formularios.html">Formularios</a>
+      <a href="estructurales.html" aria-current="page">Estructurales</a>
+      <a href="logicas.html">Lógicas y relacionales</a>
+      <a href="otros.html">Otras pseudoclases</a>
+    </nav>
+  </header>
+  <main>
+    <article class="card" id="root">
+      <h3><code>:root</code></h3>
+      <p>El elemento raíz (html). Ideal para variables globales.</p>
+      <div class="demo"><p class="rt-p">Este texto usa una variable definida en :root</p></div>
+      <style>
+      :root {
+        --acento-demo: #db2777;
+      }
+      .rt-p {
+        color: var(--acento-demo);
+      }
+      </style>
+      <pre><code>:root {
+  --acento-demo: #db2777;
+}
+.rt-p {
+  color: var(--acento-demo);
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;p class="rt-p"&gt;Este texto usa una variable definida en :root&lt;/p&gt;</code></pre></details>
+    </article>
+    <article class="card" id="first-child">
+      <h3><code>:first-child</code></h3>
+      <p>Primer hijo de su padre.</p>
+      <div class="demo"><ul class="fc-ul"><li>Uno</li><li>Dos</li><li>Tres</li></ul></div>
+      <style>
+      .fc-ul li:first-child {
+        color: #4338ca;
+        font-weight: 700;
+      }
+      </style>
+      <pre><code>.fc-ul li:first-child {
+  color: #4338ca;
+  font-weight: 700;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;ul class="fc-ul"&gt;&lt;li&gt;Uno&lt;/li&gt;&lt;li&gt;Dos&lt;/li&gt;&lt;li&gt;Tres&lt;/li&gt;&lt;/ul&gt;</code></pre></details>
+    </article>
+    <article class="card" id="last-child">
+      <h3><code>:last-child</code></h3>
+      <p>Último hijo de su padre.</p>
+      <div class="demo"><ul class="lc-ul"><li>Uno</li><li>Dos</li><li>Tres</li></ul></div>
+      <style>
+      .lc-ul li:last-child {
+        color: #4338ca;
+        font-weight: 700;
+      }
+      </style>
+      <pre><code>.lc-ul li:last-child {
+  color: #4338ca;
+  font-weight: 700;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;ul class="lc-ul"&gt;&lt;li&gt;Uno&lt;/li&gt;&lt;li&gt;Dos&lt;/li&gt;&lt;li&gt;Tres&lt;/li&gt;&lt;/ul&gt;</code></pre></details>
+    </article>
+    <article class="card" id="only-child">
+      <h3><code>:only-child</code></h3>
+      <p>Hijo único: su padre no tiene más hijos.</p>
+      <div class="demo"><ul class="oc-ul"><li>Soy único</li></ul><ul class="oc-ul"><li>Uno</li><li>Dos</li></ul></div>
+      <style>
+      .oc-ul li:only-child {
+        color: #dc2626;
+        font-weight: 700;
+      }
+      </style>
+      <pre><code>.oc-ul li:only-child {
+  color: #dc2626;
+  font-weight: 700;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;ul class="oc-ul"&gt;&lt;li&gt;Soy único&lt;/li&gt;&lt;/ul&gt;&lt;ul class="oc-ul"&gt;&lt;li&gt;Uno&lt;/li&gt;&lt;li&gt;Dos&lt;/li&gt;&lt;/ul&gt;</code></pre></details>
+    </article>
+    <article class="card" id="nth-child">
+      <h3><code>:nth-child(n)</code></h3>
+      <p>Hijo según una fórmula: even, odd, 3n, 2n+1...</p>
+      <div class="demo"><ul class="nc-ul"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li></ul></div>
+      <style>
+      .nc-ul li:nth-child(even) {
+        color: #4338ca;
+        font-weight: 700;
+      }
+      </style>
+      <pre><code>.nc-ul li:nth-child(even) {
+  color: #4338ca;
+  font-weight: 700;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;ul class="nc-ul"&gt;&lt;li&gt;1&lt;/li&gt;&lt;li&gt;2&lt;/li&gt;&lt;li&gt;3&lt;/li&gt;&lt;li&gt;4&lt;/li&gt;&lt;li&gt;5&lt;/li&gt;&lt;li&gt;6&lt;/li&gt;&lt;/ul&gt;</code></pre></details>
+    </article>
+    <article class="card" id="nth-last-child">
+      <h3><code>:nth-last-child(n)</code></h3>
+      <p>Igual que nth-child, pero contando desde el final.</p>
+      <div class="demo"><ul class="nl-ul"><li>1</li><li>2</li><li>3</li><li>4</li></ul></div>
+      <style>
+      .nl-ul li:nth-last-child(2) {
+        color: #4338ca;
+        font-weight: 700;
+      }
+      </style>
+      <pre><code>.nl-ul li:nth-last-child(2) {
+  color: #4338ca;
+  font-weight: 700;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;ul class="nl-ul"&gt;&lt;li&gt;1&lt;/li&gt;&lt;li&gt;2&lt;/li&gt;&lt;li&gt;3&lt;/li&gt;&lt;li&gt;4&lt;/li&gt;&lt;/ul&gt;</code></pre></details>
+    </article>
+    <article class="card" id="first-of-type">
+      <h3><code>:first-of-type</code></h3>
+      <p>Primer elemento de su tipo (etiqueta) dentro del padre.</p>
+      <div class="demo"><div class="ft-box"><span>span</span><p>Primer p</p><p>Segundo p</p></div></div>
+      <style>
+      .ft-box p:first-of-type {
+        color: #16a34a;
+        font-weight: 700;
+      }
+      </style>
+      <pre><code>.ft-box p:first-of-type {
+  color: #16a34a;
+  font-weight: 700;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;div class="ft-box"&gt;&lt;span&gt;span&lt;/span&gt;&lt;p&gt;Primer p&lt;/p&gt;&lt;p&gt;Segundo p&lt;/p&gt;&lt;/div&gt;</code></pre></details>
+    </article>
+    <article class="card" id="last-of-type">
+      <h3><code>:last-of-type</code></h3>
+      <p>Último elemento de su tipo dentro del padre.</p>
+      <div class="demo"><div class="lt-box"><p>Primer p</p><p>Segundo p</p><span>span</span></div></div>
+      <style>
+      .lt-box p:last-of-type {
+        color: #16a34a;
+        font-weight: 700;
+      }
+      </style>
+      <pre><code>.lt-box p:last-of-type {
+  color: #16a34a;
+  font-weight: 700;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;div class="lt-box"&gt;&lt;p&gt;Primer p&lt;/p&gt;&lt;p&gt;Segundo p&lt;/p&gt;&lt;span&gt;span&lt;/span&gt;&lt;/div&gt;</code></pre></details>
+    </article>
+    <article class="card" id="only-of-type">
+      <h3><code>:only-of-type</code></h3>
+      <p>Único elemento de su tipo dentro del padre.</p>
+      <div class="demo"><div class="ot-box"><p>Único p</p><span>span 1</span><span>span 2</span></div></div>
+      <style>
+      .ot-box p:only-of-type {
+        color: #dc2626;
+        font-weight: 700;
+      }
+      </style>
+      <pre><code>.ot-box p:only-of-type {
+  color: #dc2626;
+  font-weight: 700;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;div class="ot-box"&gt;&lt;p&gt;Único p&lt;/p&gt;&lt;span&gt;span 1&lt;/span&gt;&lt;span&gt;span 2&lt;/span&gt;&lt;/div&gt;</code></pre></details>
+    </article>
+    <article class="card" id="nth-of-type">
+      <h3><code>:nth-of-type(n)</code></h3>
+      <p>Enésimo elemento de su tipo.</p>
+      <div class="demo"><div class="nt-box"><p>p 1</p><span>span</span><p>p 2</p><p>p 3</p></div></div>
+      <style>
+      .nt-box p:nth-of-type(2) {
+        color: #7c3aed;
+        font-weight: 700;
+      }
+      </style>
+      <pre><code>.nt-box p:nth-of-type(2) {
+  color: #7c3aed;
+  font-weight: 700;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;div class="nt-box"&gt;&lt;p&gt;p 1&lt;/p&gt;&lt;span&gt;span&lt;/span&gt;&lt;p&gt;p 2&lt;/p&gt;&lt;p&gt;p 3&lt;/p&gt;&lt;/div&gt;</code></pre></details>
+    </article>
+    <article class="card" id="empty">
+      <h3><code>:empty</code></h3>
+      <p>Elemento sin hijos ni texto.</p>
+      <div class="demo"><div class="em-box"></div><div class="em-box">Con contenido</div></div>
+      <style>
+      .em-box { padding: 6px; margin-bottom: 6px; }
+      .em-box:empty {
+        border: 2px dashed #dc2626;
+      }
+      .em-box:empty::before {
+        content: '(vacío)';
+        color: #dc2626;
+      }
+      </style>
+      <pre><code>.em-box { padding: 6px; margin-bottom: 6px; }
+.em-box:empty {
+  border: 2px dashed #dc2626;
+}
+.em-box:empty::before {
+  content: '(vacío)';
+  color: #dc2626;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;div class="em-box"&gt;&lt;/div&gt;&lt;div class="em-box"&gt;Con contenido&lt;/div&gt;</code></pre></details>
+    </article>
+  </main>
+  <footer>Pseudoclases CSS · guía con ejemplos en vivo. Referencia: MDN Web Docs.</footer>
+</body>
+</html>

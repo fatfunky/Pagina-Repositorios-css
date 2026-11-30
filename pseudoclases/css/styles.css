@@ -1,0 +1,69 @@
+body {
+  font-family: Arial, sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #1a477b;
+  color: #000000;
+}
+
+nav a {
+  margin-right: 12px;
+}
+
+.card {
+  background: rgb(22, 93, 163);
+  border: 1px solid #535151;
+  border-radius: 6px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+.demo {
+  border: 1px dashed #3830e1;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+pre {
+  background: #2c78f3;
+  padding: 10px;
+  overflow-x: auto;
+}
+
+input,
+button {
+  font-size: 1rem;
+  padding: 6px 10px;
+  border: 2px solid #353535;
+  border-radius: 4px;
+}
+
+input[type="checkbox"] {
+  padding: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.cat {
+  display: block;
+  background: rgb(18, 123, 235);
+  border: 1px solid #212121;
+  border-radius: 6px;
+  padding: 10px;
+  color: #222;
+  text-decoration: none;
+}
+
+.tags a {
+  display: inline-block;
+  margin: 2px;
+  padding: 2px 6px;
+  background: #0b4366;
+  border-radius: 4px;
+  text-decoration: none;
+}

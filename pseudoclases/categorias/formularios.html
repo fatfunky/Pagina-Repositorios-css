@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formularios · Pseudoclases CSS</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Formularios</h1>
+    <p>Estados de campos: validación, edición, selección y rangos.</p>
+    <nav>
+      <a href="../index.html">Inicio</a>
+      <a href="interaccion.html">Interacción del usuario</a>
+      <a href="enlaces.html">Enlaces y navegación</a>
+      <a href="formularios.html" aria-current="page">Formularios</a>
+      <a href="estructurales.html">Estructurales</a>
+      <a href="logicas.html">Lógicas y relacionales</a>
+      <a href="otros.html">Otras pseudoclases</a>
+    </nav>
+  </header>
+  <main>
+    <article class="card" id="checked">
+      <h3><code>:checked</code></h3>
+      <p>Checkbox, radio u option seleccionado.</p>
+      <div class="demo"><label><input type="checkbox" class="c-in"><span>Acepto los términos</span></label></div>
+      <style>
+      .c-in:checked + span {
+        font-weight: 700;
+        color: #16a34a;
+      }
+      </style>
+      <pre><code>.c-in:checked + span {
+  font-weight: 700;
+  color: #16a34a;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;label&gt;&lt;input type="checkbox" class="c-in"&gt;&lt;span&gt;Acepto los términos&lt;/span&gt;&lt;/label&gt;</code></pre></details>
+    </article>
+    <article class="card" id="indeterminate">
+      <h3><code>:indeterminate</code></h3>
+      <p>Checkbox en estado indeterminado (se activa con JavaScript).</p>
+      <div class="demo"><label><input type="checkbox" class="in-in" id="ind"><span>Selección parcial</span></label>
+      <script>document.getElementById("ind").indeterminate = true;</script></div>
+      <style>
+      .in-in:indeterminate + span {
+        color: #d97706;
+        font-style: italic;
+      }
+      </style>
+      <pre><code>.in-in:indeterminate + span {
+  color: #d97706;
+  font-style: italic;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;label&gt;&lt;input type="checkbox" class="in-in" id="ind"&gt;&lt;span&gt;Selección parcial&lt;/span&gt;&lt;/label&gt;
+&lt;script&gt;document.getElementById("ind").indeterminate = true;&lt;/script&gt;</code></pre></details>
+    </article>
+    <article class="card" id="default">
+      <h3><code>:default</code></h3>
+      <p>Opción marcada por defecto en el HTML.</p>
+      <div class="demo"><label><input type="checkbox" class="df-in" checked><span>Opción por defecto</span></label></div>
+      <style>
+      .df-in:default + span {
+        background: #bfdbfe;
+        color: #111;
+        padding: 2px 6px;
+        border-radius: 4px;
+      }
+      </style>
+      <pre><code>.df-in:default + span {
+  background: #bfdbfe;
+  color: #111;
+  padding: 2px 6px;
+  border-radius: 4px;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;label&gt;&lt;input type="checkbox" class="df-in" checked&gt;&lt;span&gt;Opción por defecto&lt;/span&gt;&lt;/label&gt;</code></pre></details>
+    </article>
+    <article class="card" id="disabled">
+      <h3><code>:disabled</code></h3>
+      <p>Campo deshabilitado.</p>
+      <div class="demo"><input class="d-in" disabled value="No editable"></div>
+      <style>
+      .d-in:disabled {
+        opacity: .5;
+        cursor: not-allowed;
+      }
+      </style>
+      <pre><code>.d-in:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;input class="d-in" disabled value="No editable"&gt;</code></pre></details>
+    </article>
+    <article class="card" id="enabled">
+      <h3><code>:enabled</code></h3>
+      <p>Campo habilitado.</p>
+      <div class="demo"><input class="e-in" value="Habilitado"> <input class="e-in" disabled value="Deshabilitado"></div>
+      <style>
+      .e-in:enabled {
+        border-color: #16a34a;
+      }
+      </style>
+      <pre><code>.e-in:enabled {
+  border-color: #16a34a;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;input class="e-in" value="Habilitado"&gt; &lt;input class="e-in" disabled value="Deshabilitado"&gt;</code></pre></details>
+    </article>
+    <article class="card" id="required">
+      <h3><code>:required</code></h3>
+      <p>Campo con el atributo required.</p>
+      <div class="demo"><input class="rq-in" required placeholder="Obligatorio"></div>
+      <style>
+      .rq-in:required {
+        border-left: 6px solid #dc2626;
+      }
+      </style>
+      <pre><code>.rq-in:required {
+  border-left: 6px solid #dc2626;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;input class="rq-in" required placeholder="Obligatorio"&gt;</code></pre></details>
+    </article>
+    <article class="card" id="optional">
+      <h3><code>:optional</code></h3>
+      <p>Campo sin required.</p>
+      <div class="demo"><input class="op-in" placeholder="Opcional"></div>
+      <style>
+      .op-in:optional {
+        border-left: 6px solid #94a3b8;
+      }
+      </style>
+      <pre><code>.op-in:optional {
+  border-left: 6px solid #94a3b8;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;input class="op-in" placeholder="Opcional"&gt;</code></pre></details>
+    </article>
+    <article class="card" id="valid">
+      <h3><code>:valid</code></h3>
+      <p>El valor cumple las reglas de validación.</p>
+      <div class="demo"><input type="email" class="v-in" value="correo@ejemplo.com"></div>
+      <style>
+      .v-in:valid {
+        border-color: #16a34a;
+      }
+      </style>
+      <pre><code>.v-in:valid {
+  border-color: #16a34a;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;input type="email" class="v-in" value="correo@ejemplo.com"&gt;</code></pre></details>
+    </article>
+    <article class="card" id="invalid">
+      <h3><code>:invalid</code></h3>
+      <p>El valor NO cumple las reglas de validación.</p>
+      <div class="demo"><input type="email" class="iv-in" value="no-es-un-correo"></div>
+      <style>
+      .iv-in:invalid {
+        border-color: #dc2626;
+        box-shadow: 0 0 0 3px rgba(220,38,38,.25);
+      }
+      </style>
+      <pre><code>.iv-in:invalid {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220,38,38,.25);
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;input type="email" class="iv-in" value="no-es-un-correo"&gt;</code></pre></details>
+    </article>
+    <article class="card" id="user-invalid">
+      <h3><code>:user-invalid</code></h3>
+      <p>Como :invalid, pero solo después de que el usuario interactuó con el campo. Escribe algo y sal del campo.</p>
+      <div class="demo"><input type="email" class="ui-in" required placeholder="Escribe un correo mal"></div>
+      <style>
+      .ui-in:user-invalid {
+        border-color: #dc2626;
+      }
+      </style>
+      <pre><code>.ui-in:user-invalid {
+  border-color: #dc2626;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;input type="email" class="ui-in" required placeholder="Escribe un correo mal"&gt;</code></pre></details>
+    </article>
+    <article class="card" id="in-range">
+      <h3><code>:in-range</code></h3>
+      <p>El valor está dentro de min y max.</p>
+      <div class="demo"><input type="number" class="ir-in" min="1" max="10" value="5"></div>
+      <style>
+      .ir-in:in-range {
+        border-color: #16a34a;
+      }
+      </style>
+      <pre><code>.ir-in:in-range {
+  border-color: #16a34a;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;input type="number" class="ir-in" min="1" max="10" value="5"&gt;</code></pre></details>
+    </article>
+    <article class="card" id="out-of-range">
+      <h3><code>:out-of-range</code></h3>
+      <p>El valor está fuera de min y max.</p>
+      <div class="demo"><input type="number" class="or-in" min="1" max="10" value="15"></div>
+      <style>
+      .or-in:out-of-range {
+        border-color: #dc2626;
+      }
+      </style>
+      <pre><code>.or-in:out-of-range {
+  border-color: #dc2626;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;input type="number" class="or-in" min="1" max="10" value="15"&gt;</code></pre></details>
+    </article>
+    <article class="card" id="placeholder-shown">
+      <h3><code>:placeholder-shown</code></h3>
+      <p>El campo está mostrando su placeholder (vacío).</p>
+      <div class="demo"><input class="ps-in" placeholder="Escribe aquí"></div>
+      <style>
+      .ps-in:placeholder-shown {
+        background: #fef9c3;
+        color: #111;
+      }
+      </style>
+      <pre><code>.ps-in:placeholder-shown {
+  background: #fef9c3;
+  color: #111;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;input class="ps-in" placeholder="Escribe aquí"&gt;</code></pre></details>
+    </article>
+    <article class="card" id="read-only">
+      <h3><code>:read-only</code></h3>
+      <p>Elemento que el usuario no puede editar.</p>
+      <div class="demo"><input class="ro-in" readonly value="Solo lectura"></div>
+      <style>
+      .ro-in:read-only {
+        background: #e5e7eb;
+        color: #111;
+      }
+      </style>
+      <pre><code>.ro-in:read-only {
+  background: #e5e7eb;
+  color: #111;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;input class="ro-in" readonly value="Solo lectura"&gt;</code></pre></details>
+    </article>
+    <article class="card" id="read-write">
+      <h3><code>:read-write</code></h3>
+      <p>Elemento que el usuario sí puede editar.</p>
+      <div class="demo"><input class="rw-in" value="Editable"></div>
+      <style>
+      .rw-in:read-write {
+        border-color: #2563eb;
+      }
+      </style>
+      <pre><code>.rw-in:read-write {
+  border-color: #2563eb;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;input class="rw-in" value="Editable"&gt;</code></pre></details>
+    </article>
+  </main>
+  <footer>Pseudoclases CSS · guía con ejemplos en vivo. Referencia: MDN Web Docs.</footer>
+</body>
+</html>

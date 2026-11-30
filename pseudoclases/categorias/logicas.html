@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lógicas y relacionales · Pseudoclases CSS</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Lógicas y relacionales</h1>
+    <p>Combinan o condicionan otros selectores.</p>
+    <nav>
+      <a href="../index.html">Inicio</a>
+      <a href="interaccion.html">Interacción del usuario</a>
+      <a href="enlaces.html">Enlaces y navegación</a>
+      <a href="formularios.html">Formularios</a>
+      <a href="estructurales.html">Estructurales</a>
+      <a href="logicas.html" aria-current="page">Lógicas y relacionales</a>
+      <a href="otros.html">Otras pseudoclases</a>
+    </nav>
+  </header>
+  <main>
+    <article class="card" id="not">
+      <h3><code>:not()</code></h3>
+      <p>Excluye lo que coincida con el selector interno.</p>
+      <div class="demo"><ul class="n-ul"><li>Normal</li><li class="activo">Activo</li><li>Normal</li></ul></div>
+      <style>
+      .n-ul li:not(.activo) {
+        opacity: .45;
+      }
+      </style>
+      <pre><code>.n-ul li:not(.activo) {
+  opacity: .45;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;ul class="n-ul"&gt;&lt;li&gt;Normal&lt;/li&gt;&lt;li class="activo"&gt;Activo&lt;/li&gt;&lt;li&gt;Normal&lt;/li&gt;&lt;/ul&gt;</code></pre></details>
+    </article>
+    <article class="card" id="is">
+      <h3><code>:is()</code></h3>
+      <p>Agrupa selectores para escribir menos código.</p>
+      <div class="demo"><div class="is-box"><h4>h4</h4><h5>h5</h5><h6>h6</h6><p>p</p></div></div>
+      <style>
+      .is-box :is(h4, h5, h6) {
+        color: #db2777;
+        margin: 2px 0;
+      }
+      </style>
+      <pre><code>.is-box :is(h4, h5, h6) {
+  color: #db2777;
+  margin: 2px 0;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;div class="is-box"&gt;&lt;h4&gt;h4&lt;/h4&gt;&lt;h5&gt;h5&lt;/h5&gt;&lt;h6&gt;h6&lt;/h6&gt;&lt;p&gt;p&lt;/p&gt;&lt;/div&gt;</code></pre></details>
+    </article>
+    <article class="card" id="where">
+      <h3><code>:where()</code></h3>
+      <p>Igual que :is(), pero con especificidad cero (fácil de sobrescribir).</p>
+      <div class="demo"><div class="wh-box"><p>Verde (con :where)</p><p class="especial">Naranja (gana .especial)</p></div></div>
+      <style>
+      :where(.wh-box p) {
+        color: #16a34a;
+      }
+      .especial {
+        color: #d97706;
+      }
+      </style>
+      <pre><code>:where(.wh-box p) {
+  color: #16a34a;
+}
+.especial {
+  color: #d97706;
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;div class="wh-box"&gt;&lt;p&gt;Verde (con :where)&lt;/p&gt;&lt;p class="especial"&gt;Naranja (gana .especial)&lt;/p&gt;&lt;/div&gt;</code></pre></details>
+    </article>
+    <article class="card" id="has">
+      <h3><code>:has()</code></h3>
+      <p>Selector padre: elige un elemento según lo que contiene.</p>
+      <div class="demo"><label class="hs-card"><input type="checkbox"> Marca para resaltar la tarjeta</label></div>
+      <style>
+      .hs-card { display: block; padding: 10px; border: 2px solid #94a3b8; border-radius: 8px; }
+      .hs-card:has(input:checked) {
+        border-color: #16a34a;
+        background: rgba(22,163,74,.15);
+      }
+      </style>
+      <pre><code>.hs-card { display: block; padding: 10px; border: 2px solid #94a3b8; border-radius: 8px; }
+.hs-card:has(input:checked) {
+  border-color: #16a34a;
+  background: rgba(22,163,74,.15);
+}</code></pre>
+      <details><summary>Ver HTML</summary><pre><code>&lt;label class="hs-card"&gt;&lt;input type="checkbox"&gt; Marca para resaltar la tarjeta&lt;/label&gt;</code></pre></details>
+    </article>
+  </main>
+  <footer>Pseudoclases CSS · guía con ejemplos en vivo. Referencia: MDN Web Docs.</footer>
+</body>
+</html>
